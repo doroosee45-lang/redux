@@ -1,0 +1,244 @@
+/* ===== Edit Button ===== */
+.edit-movie-button {
+  padding: 0.35rem 0.7rem;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(135deg, #e3e9ea, #313965);
+  color: #020617;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(34, 211, 238, 0.35);
+}
+
+.edit-movie-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.45);
+}
+
+/* ===== Modal Overlay ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.75);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* ===== Modal Content ===== */
+.modal-content {
+  position: relative;
+  width: 90%;
+  max-width: 400px; /* plus compact */
+  padding: 1.5rem;  /* moins de padding */
+  border-radius: 16px;
+  background: linear-gradient(145deg, #0f172a, #020617);
+  color: #e5e7eb;
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  animation: scaleUp 0.3s ease;
+}
+
+/* ===== Close ===== */
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  color: #000308;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: #f87171;
+}
+
+/* ===== Title ===== */
+.modal-title {
+  text-align: center;
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #eeebf4, #eaefef);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===== Form ===== */
+.modal-form-group {
+  margin-bottom: 0.9rem;
+}
+
+.modal-input,
+.modal-textarea {
+  width: 100%;
+  padding: 0.6rem 0.9rem; /* plus petit */
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 23, 42, 0.85);
+  color: #f9fafb;
+  outline: none;
+  transition: all 0.3s ease;
+  font-size: 0.85rem;
+}
+
+.modal-textarea {
+  min-height: 70px; /* plus compact */
+  resize: none;
+}
+
+.modal-input::placeholder,
+.modal-textarea::placeholder {
+  color: #9ca3af;
+}
+
+.modal-input:focus,
+.modal-textarea:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.25);
+}
+
+/* ===== Image Preview ===== */
+.modal-image-preview {
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5);
+}
+
+.modal-image-preview img {
+  width: 100%;
+  height: 180px; /* plus petit */
+  object-fit: cover;
+}
+
+/* ===== Buttons ===== */
+.modal-buttons {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.save-button {
+  flex: 1;
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  border: none;
+  border-radius: 12px;
+  padding: 0.6rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.45);
+}
+
+.save-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.cancel-button {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  border-radius: 12px;
+  padding: 0.6rem;
+  font-size: 0.85rem;
+  color: #e5e7eb;
+  cursor: pointer;
+}
+
+.cancel-button:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ===== Animation ===== */
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ===== Modal Content ===== */
+.modal-content {
+  position: relative;
+  width: 90%;
+  max-width: 400px;
+  max-height: 60vh; /* limite hauteur */
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #0f172a, #020617);
+  color: #e5e7eb;
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  animation: scaleUp 0.3s ease;
+
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto; /* ajout scroll si contenu dépasse */
+  gap: 0.5rem;
+}
+
+/* ===== Image Preview ===== */
+.modal-image-preview img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* ===== Buttons ===== */
+.modal-buttons {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: auto; /* pousse les boutons en bas */
+  flex-shrink: 0;
+}
+
+/* ===== Sauvegarde visuelle des boutons ===== */
+.save-button,
+.cancel-button {
+  flex: 1;
+  padding: 0.6rem;
+  font-size: 0.85rem;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Save */
+.save-button {
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.45);
+}
+
+.save-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Cancel */
+.cancel-button {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e5e7eb;
+}
+
+.cancel-button:hover {
+  background: rgba(255, 255, 255, 0.15);
+}

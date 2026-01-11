@@ -1,0 +1,50 @@
+/* ===== Navbar ===== */
+.app-navbar {
+  background: linear-gradient(135deg, #0f172a, #020617);
+  color: #ffffff;
+  padding: 0.6rem 2rem;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.3s ease;
+  z-index: 1050; /* toujours au-dessus */
+  box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+}
+
+/* ===== Navbar Links ===== */
+.nav-links a {
+  color: #cbd5f5 !important;
+  font-weight: 500;
+  margin-right: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #22d3ee !important;
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+/* ===== Navbar Brand / Logo ===== */
+.navbar-logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: linear-gradient(90deg, #8b5cf6, #22d3ee);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  cursor: pointer;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 992px) {
+  .nav-links {
+    margin-bottom: 0.5rem;
+    justify-content: center;
+  }
+}
+
+/* ===== Main content padding ===== */
+body, #root, .container {
+  padding-top: 70px; /* espace pour le navbar fixe */
+}
